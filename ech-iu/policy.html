@@ -31,6 +31,7 @@
   h1 { color: var(--text); font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
   .date { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
   h2 { color: var(--text); font-size: 19px; margin: 32px 0 8px; }
+  h3 { color: var(--text); font-size: 16px; margin: 18px 0 6px; }
   p, li { margin: 0 0 10px; }
   ul { padding-left: 22px; margin: 0 0 10px; }
   a { color: var(--accent); }
@@ -50,13 +51,14 @@
 
   <article>
     <h1>Privacy Policy</h1>
-    <p class="date">Effective date: December 9, 2026</p>
+    <p class="date">Effective date: December 10, 2026</p>
 
     <div class="summary">
       <p><strong>In short:</strong></p>
       <ul>
         <li>You play without an account. The game signs you in anonymously so two players can share a room.</li>
         <li>We only store what the game needs to work: the nickname you type, the room code and the live game state.</li>
+        <li>During a game, your device may connect directly to your partner's device (peer-to-peer), so the two devices see each other's IP address.</li>
         <li>Crash reports are sent to Firebase Crashlytics so we can fix bugs.</li>
         <li>The Game is free and shows ads from Google AdMob, for example between levels. AdMob collects some device data to show and measure ads.</li>
         <li>No in-app purchases. We do not access your location, contacts, photos, camera or microphone.</li>
@@ -80,7 +82,10 @@
 
     <h2>3. Where it is stored</h2>
     <p>Room and gameplay data are stored in Google Firebase Realtime Database, and crash reports in Firebase Crashlytics, both operated by Google as our service provider. Google processes this data under the <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy and Security terms</a> and the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. Data may be processed on servers outside your country.</p>
-    <p>Your language choice, sound setting and last nickname are also saved on your own device so you don't have to enter them again.</p>
+    <p>Your settings (language, music and sound volume, vibration) and last nickname are also saved on your own device so you don't have to enter them again.</p>
+
+    <h3>Direct connection between the two players</h3>
+    <p>To keep the game smooth and reduce server traffic, the Game tries to connect your device directly to your partner's device using WebRTC (peer-to-peer) while you play. To set this up, the two devices exchange network connection details (such as IP addresses and ports) through the room in Firebase Realtime Database, and may contact a public Google STUN server, which only tells each device its own public IP address. Once connected, live game state (your frog's position, actions and emotes) is sent directly between the two devices over an encrypted connection (DTLS) and does not pass through our servers. This means your partner's device can see your IP address, and you can see theirs. The connection details are deleted from the database as soon as the direct connection is made. If a direct connection is not possible, the game automatically sends the game state through Firebase instead.</p>
 
     <h2>4. Advertising (Google AdMob)</h2>
     <p>The Game is free and shows ads provided by Google AdMob, for example when a level ends. To serve ads, limit how often they appear, measure them and prevent fraud, the Google Mobile Ads SDK may collect and process:</p>
@@ -94,19 +99,19 @@
     <p>You can limit ad personalisation at any time: on Android in Settings › Google › Ads (reset or delete your advertising ID), and on iOS in Settings › Privacy &amp; Security › Tracking. Where the law requires it (for example in the EU/UK), you will be asked for consent before personalised ads are shown.</p>
 
     <h2>5. Sharing</h2>
-    <p>We do not sell or rent your information. Apart from Google AdMob, described in section 4, we do not share it with third parties. Your nickname and game state are visible only to the other player in the same room. Google receives the data described above only as the provider that hosts it for us. When you tap "Send link", the Game opens your device's share menu, and you choose which app to send the room link with.</p>
+    <p>We do not sell or rent your information. Apart from Google AdMob, described in section 4, we do not share it with third parties. Your nickname and game state are visible only to the other player in the same room. Google receives the data described above only as the provider that hosts it for us. When you tap "Send link", the Game opens your device's share menu, and you choose which app to send the room link with. When the two devices connect directly (see section 3), your IP address is visible to the other player's device.</p>
 
     <h2>6. Permissions</h2>
     <p>The Android app uses internet and network state access, to play online, vibration, for haptic feedback, and the advertising ID, for ads. The Game does not access your location, contacts, photos, camera, microphone or files.</p>
 
     <h2>7. Data retention and deletion</h2>
-    <p>Room data stays in the database after a game ends and may be overwritten when the same room code is reused (after 12 hours). Crash reports are kept by Crashlytics for up to 90 days. To delete the data stored on your device, uninstall the Game or clear its data. To ask us to delete room data linked to you, email us with your room code and we will remove it. Data collected by Google AdMob is kept under Google's policies.</p>
+    <p>When the last player leaves a room, the room and its data are deleted from the database. If the Game is closed without leaving, the room data stays in the database and is overwritten when the same room code is reused (after 12 hours). Crash reports are kept by Crashlytics for up to 90 days. To delete the data stored on your device, uninstall the Game or clear its data. To ask us to delete room data linked to you, email us with your room code and we will remove it. Data collected by Google AdMob is kept under Google's policies.</p>
 
     <h2>8. Children</h2>
     <p>The Game is intended for users aged 13 and over and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has used the Game, contact us and we will delete the related data.</p>
 
     <h2>9. Security</h2>
-    <p>All data is sent over encrypted connections (HTTPS/TLS). Database access requires a signed-in (anonymous) player. No method of storage or transmission is completely secure, but we limit what we collect to the minimum the Game needs.</p>
+    <p>All data is sent over encrypted connections (HTTPS/TLS, and DTLS for the direct connection between players). Database access requires a signed-in (anonymous) player. No method of storage or transmission is completely secure, but we limit what we collect to the minimum the Game needs.</p>
 
     <h2>10. Your rights</h2>
     <p>Depending on where you live (for example under the GDPR in the EU/UK, the CCPA in California or Vietnam's Personal Data Protection law), you may have the right to access, correct or delete your personal data, or to object to how it is used. Contact us and we will respond within 30 days.</p>
